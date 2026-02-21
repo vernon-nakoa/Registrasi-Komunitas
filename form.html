@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Register</title>
+
+<!-- FONT NOTO SERIF -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Helvetica, Arial, sans-serif; /* BODY HELVETICA */
+  overflow:hidden;
+}
+
+/* HEADER */
+.header{
+  height:80px;
+  background:white;
+  display:flex;
+  align-items:center;
+  padding:0 40px;
+}
+
+.header img{
+  height:50px;
+}
+
+/* LAYOUT */
+.container{
+  display:flex;
+  height:calc(100vh - 80px);
+}
+
+/* LEFT FOTO */
+.left{
+  width:35%;
+  position:relative;
+  background:url('foto.jpg') center/cover no-repeat;
+}
+
+.left::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(75,0,130,0.5);
+}
+
+/* RIGHT */
+.right{
+  width:65%;
+  background:#f4f3fb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px;
+}
+
+/* FORM BOX */
+.form-box{
+  background:#e8e6f5;
+  padding:50px;
+  border-radius:18px;
+  width:100%;
+  max-width:720px;
+  max-height:85vh;
+  overflow-y:auto;
+  animation:fadeSlide 0.8s ease;
+}
+
+/* LABEL = HEADING STYLE */
+.form-box label{
+  font-family: 'Noto Serif', serif; /* HEADING FONT */
+  font-weight:700;
+  font-size:17px;
+  margin-top:24px;
+  display:block;
+  color:#2d2d2d;
+}
+
+/* INPUT = BODY STYLE */
+.form-box input,
+.form-box textarea{
+  font-family: Helvetica, Arial, sans-serif; /* BODY FONT */
+  width:100%;
+  padding:16px;
+  margin-top:8px;
+  border:none;
+  border-radius:12px;
+  background:white;
+  font-size:16px;
+  outline:none;
+  transition:0.3s;
+  box-shadow: 
+    0 4px 12px rgba(0,0,0,0.12),
+    0 2px 6px rgba(80,80,80,0.15);
+}
+
+.form-box input:focus,
+.form-box textarea:focus{
+  box-shadow: 
+    0 6px 18px rgba(0,0,0,0.18),
+    0 0 0 3px rgba(120,120,120,0.3);
+}
+
+textarea{
+  resize:none;
+  height:110px;
+}
+
+/* STATUS DESKRIPSI */
+.status-desc{
+  font-family: Helvetica, Arial, sans-serif;
+  font-size:14px;
+  margin-top:8px;
+  color:#555;
+  line-height:1.5;
+}
+
+/* CHECKBOX */
+.checkbox{
+  display:flex;
+  align-items:center;
+  margin-top:29px;
+  font-size:15px;
+}
+
+.checkbox span{
+  position: relative;
+  top: 4px;
+}
+
+.checkbox input{
+  width:auto;
+  margin-right:10px;
+  box-shadow:none;
+}
+
+/* BUTTON */
+button{
+  margin-top:35px;
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:40px;
+  background:#4b0082;
+  color:white;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:17px;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media (max-width:768px){
+
+  body{
+    background:#f4f3fb;
+  }
+
+  .container{
+    flex-direction:column;
+  }
+
+  .left{
+    width:100%;
+    height:140px; /* lebih pendek */
+  }
+
+  .right{
+    width:100%;
+    padding:15px;
+  }
+
+  .form-box{
+    padding:20px;
+    border-radius:14px;
+  }
+
+  .form-box label{
+    font-size:15px;
+    margin-top:16px;
+  }
+
+  .form-box input,
+  .form-box textarea{
+    padding:12px;
+    font-size:14px;
+  }
+
+  textarea{
+    height:90px;
+  }
+
+  button{
+    padding:14px;
+    font-size:15px;
+    margin-top:25px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="logo.png" alt="Logo">
+</div>
+
+<div class="container">
+  <div class="left"></div>
+
+  <div class="right">
+    <form class="form-box" id="registrasiNakoa" novalidate>
+
+      <label>Nama</label>
+      <input type="text" name="nama" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Kota Domisili</label>
+      <input type="text" name="kota_domisili" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Email</label>
+      <input type="email" name="email" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>No HP</label>
+      <input type="tel" name="no_hp" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Nama Komunitas</label>
+      <input type="text" name="nama_komunitas" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Tanggal Pelaksanaan Event</label>
+      <input type="date" name="tanggal_pelaksanaan_event" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Sosial Media</label>
+      <input type="text" name="sosial_media" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+<label>Tanggal Lahir</label>
+      <input type="date" name="tanggal_lahir" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Status (Pelajar / Mahasiswi / Pekerja)</label>
+      <input type="text" name="status" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <div class="status-desc">
+        Contoh:
+        <br>• Bidang Pekerjaan - Nama Perusahaan
+        <br>• Mahasiswi
+        <br>• Pelajar: SMA/SMK 
+      </div>
+
+      <label>Nama Event</label>
+      <input type="text" name="nama_event" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Dimana Mengetahui Event Ini</label>
+      <input type="text" name="dimana_mengetahui_event_ini" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+
+      <label>Harapan Mengikuti Event</label>
+      <textarea name="harapan_mengikuti_event" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')"></textarea>
+
+      <div class="checkbox">
+        <input type="checkbox" id="setuju" required oninvalid="this.setCustomValidity('Wajib diisi')" oninput="this.setCustomValidity('')">
+        <span>Saya setuju data ini dipakai untuk Registrasi Event</span>
+      </div>
+
+      <button type="submit">SUBMIT</button>
+    </form>
+  </div>
+</div>
+<!-- SUPABASE JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseUrl = "https://citpfdceemfareeyrgty.supabase.co";
+const supabaseKey = "sb_publishable_5C2jxT66aQRNdMmfKpBmYw_RkgBc_z8";
+
+const { createClient } = supabase;
+const db = createClient(supabaseUrl, supabaseKey);
+
+const form = document.getElementById("registrasiNakoa");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  const data = {
+    nama: formData.get("nama"),
+    kota_domisili: formData.get("kota_domisili"),
+    email: formData.get("email"),
+    no_hp: formData.get("no_hp"),
+    nama_komunitas: formData.get("nama_komunitas"),
+    tanggal_pelaksanaan_event: formData.get("tanggal_pelaksanaan_event"),
+    sosial_media: formData.get("sosial_media"),
+    tanggal_lahir: formData.get("tanggal_lahir"),
+    status: formData.get("status"),
+    nama_event: formData.get("nama_event"),
+    dimana_mengetahui_event_ini: formData.get("dimana_mengetahui_event_ini"),
+    harapan_mengikuti_event: formData.get("harapan_mengikuti_event")
+  };
+
+  const { error } = await db
+    .from("form_regist")  // pastikan ini sama dengan nama tabel kamu
+    .insert([data]);
+
+  if (error) {
+    alert("Gagal menyimpan data ❌");
+    console.error(error);
+  } else {
+   window.location.href = "thankyou.html";
+    form.reset();
+  }
+});
+</script>
+
+</body>
+</html>

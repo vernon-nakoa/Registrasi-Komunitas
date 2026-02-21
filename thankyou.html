@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Helvetica, Arial, sans-serif;
+  animation:fadeIn 0.8s ease;
+}
+
+/* HEADER */
+.header{
+  height:80px;
+  background:white;
+  display:flex;
+  align-items:center;
+  padding:0 40px;
+}
+
+.header img{
+  height:50px;
+}
+
+/* HERO */
+.hero{
+  min-height:calc(100vh - 80px);
+  width:100%;
+  background:url('bgnakoa.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  text-align:center;
+  padding:20px;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(70,0,120,0.65);
+}
+
+/* TEXT */
+.hero h1{
+  position:relative;
+  z-index:2;
+  color:white;
+  font-weight:800;
+  font-size:85px;
+  letter-spacing:3px;
+  line-height:1.1;
+  text-transform:uppercase;
+  animation:slideUp 1s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes slideUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media (max-width:768px){
+
+  .header{
+    padding:0 20px;
+  }
+
+  .header img{
+    height:40px;
+  }
+
+  .hero{
+    min-height:calc(100vh - 80px);
+    padding:30px 20px;
+  }
+
+  .hero h1{
+    font-size:38px;
+    letter-spacing:1px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="logo.png" alt="Logo">
+</div>
+
+<div class="hero">
+  <h1>THANK YOU<br>FOR YOUR TRUST</h1>
+</div>
+
+</body>
+</html>
